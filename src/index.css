@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bailla-bg: #0a0101;
+  --bailla-surface: #190202;
+  --bailla-accent: #e10600;
+
+  --grad-base: #0a0101;
+  --grad-primary: #e10600;
+  --grad-secondary: #5c0404;
+  --grad-opacity: 0.68;
+  --grad-speed: 14s;
+  --grad-blur: 90px;
+}
+
+body {
+  background-color: var(--grad-base);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display-condensed {
+  font-family: 'Anton', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+@keyframes globalOrbA {
+  0% {
+    transform: translate3d(-10%, -8%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18%, 12%, 0) scale(1.22) rotate(12deg);
+  }
+  100% {
+    transform: translate3d(-10%, -8%, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes globalOrbB {
+  0% {
+    transform: translate3d(16%, 10%, 0) scale(1.08) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-14%, -10%, 0) scale(1.25) rotate(-10deg);
+  }
+  100% {
+    transform: translate3d(16%, 10%, 0) scale(1.08) rotate(0deg);
+  }
+}
+
+@keyframes globalOrbC {
+  0% {
+    transform: translate3d(0%, 20%, 0) scale(0.95);
+  }
+  50% {
+    transform: translate3d(-12%, -16%, 0) scale(1.2);
+  }
+  100% {
+    transform: translate3d(0%, 20%, 0) scale(0.95);
+  }
+}
+
+.bailla-global-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--grad-base);
+}
+
+.bailla-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(var(--grad-blur));
+  opacity: var(--grad-opacity);
+  mix-blend-mode: screen;
+  will-change: transform;
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.bailla-orb--one {
+  width: 68vw;
+  height: 68vw;
+  min-width: 420px;
+  min-height: 420px;
+  top: -22%;
+  left: -14%;
+  background: radial-gradient(
+    circle at 40% 40%,
+    var(--grad-primary) 0%,
+    color-mix(in srgb, var(--grad-primary) 45%, transparent) 48%,
+    transparent 76%
+  );
+  animation: globalOrbA var(--grad-speed) ease-in-out infinite;
+}
+
+.bailla-orb--two {
+  width: 64vw;
+  height: 64vw;
+  min-width: 400px;
+  min-height: 400px;
+  top: 24%;
+  right: -18%;
+  background: radial-gradient(
+    circle at 60% 50%,
+    var(--grad-secondary) 0%,
+    color-mix(in srgb, var(--grad-secondary) 52%, transparent) 52%,
+    transparent 78%
+  );
+  animation: globalOrbB calc(var(--grad-speed) * 1.25) ease-in-out infinite;
+}
+
+.bailla-orb--three {
+  width: 60vw;
+  height: 60vw;
+  min-width: 380px;
+  min-height: 380px;
+  bottom: -24%;
+  left: 16%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--grad-primary) 70%, var(--grad-secondary)) 0%,
+    transparent 72%
+  );
+  animation: globalOrbC calc(var(--grad-speed) * 1.45) ease-in-out infinite;
+}
+
+.bailla-global-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 30%,
+    transparent 0%,
+    color-mix(in srgb, var(--grad-base) 58%, transparent) 100%
+  );
+}
+
+/* Efeito de surgimento ao rolar a página */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bailla-orb {
+    animation: none;
+    transform: none;
+  }
+  .reveal-item,
+  .reveal-item.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080101;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(225, 6, 0, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bailla-accent);
+}
+
+@media (max-width: 640px) {
+  html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  .bailla-orb--one,
+  .bailla-orb--two,
+  .bailla-orb--three {
+    width: 95vw;
+    height: 95vw;
+    min-width: 240px;
+    min-height: 240px;
+  }
+}
